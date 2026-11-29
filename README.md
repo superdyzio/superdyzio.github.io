@@ -2,8 +2,10 @@
 
 There will be a blog here, I promise! For now though it's only a list of my talks and other public appearances and community activities.
 
+**[PL] Współpraca:** warsztaty AI dla zespołów developerskich, wdrożenia AI w firmach, mentoring „AI-native developer” i prezentacje dla zespołów. Szczegóły: [superdyzio.dev/wspolpraca](/wspolpraca/)
+
 ## Talks
-_I'd be very happy to visit your event or company with one of these, just [let me know](https://www.linkedin.com/in/perdekdawid) if you're interested._
+_I'd be very happy to visit your event or company with one of these, just let me know on [LinkedIn](https://www.linkedin.com/in/perdekdawid) or by [e-mail](mailto:TWOJ-EMAIL) if you're interested._
 
 1. [PL] Kiedy Angular i React są śrubokrętem, a kiedy wkrętarką? 
 2. [PL] Mapa dobrych praktyk wytwarzania oprogramowania
@@ -34,6 +36,7 @@ _I'd be very happy to visit your event or company with one of these, just [let m
 ## Activities and appearances
 
 ### 2026
+- [PL] co-organizer of [AI Engineering Wrocław](https://aiengineeringwroclaw.pl/) (first meetup in 2027)
 - [PL] co-organizer of [Angular Wrocław](https://www.meetup.com/pl-PL/angularwroclaw/)
 - [PL] member of [GDG Wrocław](https://gdg.community.dev/gdg-wroclaw/)
 - [PL] Mentor (online) @ [European Critical Infrastructure Hackathon](https://criticalhackathon.com/)
