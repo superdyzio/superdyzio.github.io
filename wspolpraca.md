@@ -42,6 +42,6 @@ Napisz **PRAWA** w komentarzu pod dowolnym postem serii, a 24 grudnia dostaniesz
 ## Kontakt
 
 - LinkedIn: wiadomość ze słowem kluczowym, [linkedin.com/in/perdekdawid](https://www.linkedin.com/in/perdekdawid)
-- E-mail: [TWOJ-EMAIL](mailto:TWOJ-EMAIL)
+- E-mail: [perdekdawid@gmail.com](mailto:perdekdawid@gmail.com)
 
 W 2027 ruszamy też z [AI Engineering Wrocław](https://aiengineeringwroclaw.pl/), meetupem o tym, jak naprawdę budować z AI.
