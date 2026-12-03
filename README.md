@@ -5,7 +5,7 @@ There will be a blog here, I promise! For now though it's only a list of my talk
 **[PL] Współpraca:** warsztaty AI dla zespołów developerskich, wdrożenia AI w firmach, mentoring „AI-native developer” i prezentacje dla zespołów. Szczegóły: [superdyzio.dev/wspolpraca](/wspolpraca/)
 
 ## Talks
-_I'd be very happy to visit your event or company with one of these, just let me know on [LinkedIn](https://www.linkedin.com/in/perdekdawid) or by [e-mail](mailto:TWOJ-EMAIL) if you're interested._
+_I'd be very happy to visit your event or company with one of these, just let me know on [LinkedIn](https://www.linkedin.com/in/perdekdawid) or by [e-mail](mailto:perdekdawid@gmail.com) if you're interested._
 
 1. [PL] Kiedy Angular i React są śrubokrętem, a kiedy wkrętarką? 
 2. [PL] Mapa dobrych praktyk wytwarzania oprogramowania
