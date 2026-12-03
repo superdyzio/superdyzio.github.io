@@ -29,7 +29,7 @@ Napisz do mnie **MENTORING** i dopisz, który wariant wolisz.
 
 ## Firma i procesy
 
-Bezpłatna diagnoza jednego procesu w [AI Native Company](https://ainativecompany.pl/?utm_source=dawid&utm_medium=blog&utm_campaign=grudzien_2026&utm_content=wspolpraca#zglos): sprawdzamy, czy agent AI udźwignie jeden konkretny proces. Dla czytelników serii mamy pulę 20 miejsc.
+Bezpłatna diagnoza jednego procesu w [AI Native Company](https://ainativecompany.pl/?utm_source=dawid&utm_medium=blog&utm_campaign=grudzien_2026&utm_content=wspolpraca#zglos): sprawdzamy, czy agent AI udźwignie jeden konkretny proces. Dla czytelników serii mamy pulę 20 miejsc, w zamian za zgodę na anonimowy opis przypadku.
 
 ## Prezentacja dla zespołu
 
