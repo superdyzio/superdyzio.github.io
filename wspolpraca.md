@@ -11,7 +11,7 @@ W grudniu publikuję na [LinkedInie](https://www.linkedin.com/in/perdekdawid) se
 
 ## Zespół developerski
 
-Warsztat 5 × 1 h o pracy z AI na Waszym stacku, zakończony wewnętrznym hackathonem. Terminy w Q1 2027.
+Warsztat o pracy z AI na Waszym stacku: 6 godzin i wewnętrzny hackathon na koniec. Całość za jednym razem albo w 2–4 spotkaniach. Terminy w Q1 2027.
 
 Napisz do mnie **WARSZTAT**.
 
