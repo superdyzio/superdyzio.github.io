@@ -36,7 +36,9 @@ _I'd be very happy to visit your event or company with one of these, just let me
 ## Activities and appearances
 
 ### 2026
-- [PL] co-organizer of [AI Engineering Wrocław](https://aiengineeringwroclaw.pl/) (first meetup in 2027)
+
+<!-- - [PL] co-organizer of [AI Engineering Wrocław](https://aiengineeringwroclaw.pl/) (first meetup in 2027) -->
+
 - [PL] co-organizer of [Angular Wrocław](https://www.meetup.com/pl-PL/angularwroclaw/)
 - [PL] member of [GDG Wrocław](https://gdg.community.dev/gdg-wroclaw/)
 - [PL] Mentor (online) @ [European Critical Infrastructure Hackathon](https://criticalhackathon.com/)
