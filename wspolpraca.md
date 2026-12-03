@@ -7,7 +7,7 @@ permalink: /wspolpraca/
 
 [← wróć na stronę główną](/)
 
-W grudniu publikuję na [LinkedInie](https://www.linkedin.com/in/perdekdawid) serię „Nihil sub AI novum”: codziennie jedno zdanie, które słychać dziś w firmach i zespołach, i stare prawo z inżynierii albo zarządzania, które za nim stoi. Jeśli chcesz przełożyć to na swój zespół albo firmę, tak możemy współpracować.
+W grudniu publikuję na [LinkedInie](https://www.linkedin.com/in/perdekdawid) serię „Nihil sub AI novum”: codziennie nowy post, a w całej serii 20 zdań, które słychać dziś w firmach i zespołach, i 20 starych praw z inżynierii albo zarządzania, które za nimi stoją. Jeśli chcesz przełożyć to na swój zespół albo firmę, oto jak możemy współpracować.
 
 ## Zespół developerski
 
@@ -17,7 +17,7 @@ Napisz do mnie **WARSZTAT**.
 
 ## Zespół spoza IT
 
-Wdrożenie ChatGPT, Claude albo Copilota: warsztat z zasadami korzystania i pierwszymi procesami, które przejmuje AI.
+Wdrożenie ChatGPT, Claude’a albo Copilota: warsztat z zasadami korzystania i pierwszymi procesami, które przejmuje AI.
 
 Napisz do mnie **WDROŻENIE**.
 
@@ -29,11 +29,13 @@ Napisz do mnie **MENTORING** i dopisz, który wariant wolisz.
 
 ## Firma i procesy
 
-Bezpłatna diagnoza jednego procesu w [AI Native Company](https://ainativecompany.pl/?utm_source=dawid&utm_medium=blog&utm_campaign=grudzien_2026&utm_content=wspolpraca): sprawdzamy, czy agent AI udźwignie jeden konkretny proces. Dla czytelników serii mamy pulę 20 miejsc.
+Bezpłatna diagnoza jednego procesu w [AI Native Company](https://ainativecompany.pl/?utm_source=dawid&utm_medium=blog&utm_campaign=grudzien_2026&utm_content=wspolpraca#zglos): sprawdzamy, czy agent AI udźwignie jeden konkretny proces. Dla czytelników serii mamy pulę 20 miejsc.
 
 ## Prezentacja dla zespołu
 
 60–90 minut o tym, dlaczego inżynierowie, którzy rozumieją biznes, wygrywają w erze AI. Dobra na start rozmowy w dziale IT.
+
+Napisz do mnie na LinkedInie albo mailem.
 
 ## PDF „Nihil sub AI novum”
 
