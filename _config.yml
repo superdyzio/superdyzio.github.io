@@ -1,0 +1,12 @@
+title: Dawid Perdek
+description: Talks, public appearances, community activities and collaboration.
+plugins:
+  - jekyll-default-layout
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-seo-tag
+exclude:
+  - node_modules
+  - dist
+  - .next
+  - .astro
