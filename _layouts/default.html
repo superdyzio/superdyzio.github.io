@@ -1,0 +1,260 @@
+{%- comment -%}
+  AURORA / DARK GLASS layout.
+  Everything structural (talk anchors, (#N) links, language badges, per-year <details>)
+  is produced here with Liquid, so the page is complete without JavaScript.
+{%- endcomment -%}
+{%- assign home_url = '/' | relative_url -%}
+{%- assign wp_url = '/wspolpraca/' | relative_url -%}
+{%- assign is_home = false -%}
+{%- if page.url == '/' -%}{%- assign is_home = true -%}{%- endif -%}
+{%- assign page_lang = page.lang | default: 'en' -%}
+<!DOCTYPE html>
+<html lang="{{ page_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07061a">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/aurora.css' | relative_url }}">
+  {% seo %}
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="{{ '/assets/js/aurora.js' | relative_url }}" defer></script>
+</head>
+<body class="{% if is_home %}page-home{% else %}page-collab{% endif %}">
+  <a class="skip" href="#main">{% if page_lang == 'pl' %}Przejdź do treści{% else %}Skip to content{% endif %}</a>
+
+  <div class="sky" aria-hidden="true">
+    <div class="sky-stars"></div>
+    <div class="sky-blob sky-a"></div>
+    <div class="sky-blob sky-b"></div>
+    <div class="sky-blob sky-c"></div>
+    <div class="sky-curtain sky-curtain-1"></div>
+    <div class="sky-curtain sky-curtain-2"></div>
+    <div class="sky-ridge"></div>
+    <div class="sky-grain"></div>
+  </div>
+
+  <header class="topbar">
+    <nav class="pill glass-flat" aria-label="{% if page_lang == 'pl' %}Główna nawigacja{% else %}Main navigation{% endif %}">
+      <a class="brand" href="{{ home_url }}" aria-label="superdyzio.dev{% if page_lang == 'pl' %} - strona główna{% else %} - home{% endif %}">
+        <span class="orb-logo" aria-hidden="true"></span>
+        <span class="brand-text">superdyzio</span>
+      </a>
+      <ul class="nav-list">
+        {%- if is_home -%}
+        <li><a href="#talks" data-spy="talks">Talks</a></li>
+        <li><a href="#activities-and-appearances" data-spy="activities-and-appearances">Activities</a></li>
+        <li><a class="nav-cta" href="{{ wp_url }}">Współpraca</a></li>
+        {%- else -%}
+        <li><a class="nav-home" href="{{ home_url }}"><span aria-hidden="true">←</span> <span class="nav-home-text">Strona główna</span></a></li>
+        <li><a href="{{ home_url }}#talks">Talks</a></li>
+        <li><a href="{{ home_url }}#activities-and-appearances">Activities</a></li>
+        <li><a class="nav-cta" href="{{ wp_url }}" aria-current="page">Współpraca</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+  {%- if is_home -%}
+
+    {%- comment -%} ---------- split the rendered markdown into hero / talks / activities ---------- {%- endcomment -%}
+    {%- assign p1 = content | split: '<h2 id="talks">' -%}
+    {%- assign intro = p1[0] -%}
+    {%- assign p2 = p1[1] | split: '<h2 id="activities-and-appearances">' -%}
+    {%- assign talks_html = p2[0] -%}
+    {%- assign acts_html = p2[1] -%}
+
+    {%- comment -%} ---------- talks: parse ---------- {%- endcomment -%}
+    {%- assign tparts = talks_html | split: '
+  <li>' -%}
+    {%- assign talk_count = tparts.size | minus: 1 -%}
+    {%- assign titles = '' -%}
+    {%- assign tags = '' -%}
+    {%- for t in tparts offset: 1 -%}
+      {%- assign fl = t | split: '</li>' | first | split: '
+' | first -%}
+      {%- assign tg = fl | split: ']' | first | remove: '[' -%}
+      {%- assign ttl = fl | remove_first: tg | remove_first: '[]' | strip -%}
+      {%- assign titles = titles | append: ttl | append: '¦' -%}
+      {%- assign tags = tags | append: tg | append: '¦' -%}
+    {%- endfor -%}
+    {%- assign title_arr = titles | split: '¦' -%}
+    {%- assign tag_arr = tags | split: '¦' -%}
+
+    {%- comment -%} how many times each talk is referenced in the activities {%- endcomment -%}
+    {%- assign total_events = acts_html | split: '<li>' | size | minus: 1 -%}
+    {%- assign act_parts = acts_html | split: '<h3 id="' -%}
+    {%- assign year_count = act_parts.size | minus: 1 -%}
+    {%- assign max_ev = 1 -%}
+    {%- for y in act_parts offset: 1 -%}
+      {%- assign c = y | split: '<li>' | size | minus: 1 -%}
+      {%- if c > max_ev -%}{%- assign max_ev = c -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign first_year = act_parts[year_count] | slice: 0, 4 -%}
+    {%- assign last_year = act_parts[1] | slice: 0, 4 -%}
+
+    {%- comment -%} ---------- HERO ---------- {%- endcomment -%}
+    {%- assign hero_parts = intro | split: '<p><strong>' -%}
+    {%- assign hero_html = hero_parts[0]
+        | replace: 'superdyzio.github.io', '<span class="grad">superdyzio<wbr>.github.io</span>'
+        | replace: ' (almost a blog)', ' <span class="almost">(almost a blog)</span>' -%}
+    {%- assign note_html = '<p><strong>' | append: hero_parts[1]
+        | replace: '[PL]', '<span class="lang lang-pl" title="Polski">PL</span>'
+        | replace: 'https://superdyzio.dev/wspolpraca/', wp_url -%}
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-orb" aria-hidden="true"><span></span></div>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{{ site.title }}</p>
+      <div class="hero-copy" id="hero-title-wrap">{{ hero_html | replace: '<h1 id=', '<h1 id="hero-title" data-id=' }}</div>
+      <ul class="stats" aria-label="At a glance">
+        <li><strong>{{ talk_count }}</strong><span>talks</span></li>
+        <li><strong>{{ total_events }}</strong><span>appearances</span></li>
+        <li><strong>{{ first_year }}–{{ last_year }}</strong><span>timeline</span></li>
+      </ul>
+      <aside class="cta glass glass-cta" aria-label="Współpraca">
+        <span class="cta-glow" aria-hidden="true"></span>
+        {{ note_html }}
+        <a class="cta-go" href="{{ wp_url }}" tabindex="-1" aria-hidden="true">Współpraca <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    {%- comment -%} ---------- TALKS ---------- {%- endcomment -%}
+    {%- assign tsplit = tparts[0] | split: '<ol>' -%}
+    {%- assign talks_head = tsplit[0] -%}
+    <section class="sec" aria-labelledby="talks">
+      <div class="sec-head">
+        <span class="sec-kicker" aria-hidden="true">01</span>
+        <h2 id="talks">{{ talks_head | split: '</h2>' | first }}</h2>
+      </div>
+      <div class="lead-note">{{ talks_head | split: '</h2>' | last | strip }}</div>
+      <ol class="talks">
+      {%- for t in tparts offset: 1 -%}
+        {%- assign n = forloop.index -%}
+        {%- assign idx = n | minus: 1 -%}
+        {%- assign ttl = title_arr[idx] -%}
+        {%- assign tg = tag_arr[idx] -%}
+        {%- assign langs = tg | split: '/' -%}
+        {%- assign primary = langs[0] | downcase -%}
+        {%- capture needle %}(#{{ n }}){% endcapture -%}
+        {%- assign used = acts_html | split: needle | size | minus: 1 -%}
+        <li class="talk glass" id="talk-{{ n }}">
+          <div class="talk-top">
+            <a class="talk-num" href="#talk-{{ n }}" aria-label="Talk {{ n }}"><span aria-hidden="true">#</span>{{ n }}</a>
+            <span class="langs">{%- for l in langs -%}<span class="lang lang-{{ l | downcase }}" title="{% if l == 'PL' %}Polski{% else %}English{% endif %}">{{ l }}</span>{%- endfor -%}</span>
+          </div>
+          <h3 class="talk-title" lang="{{ primary }}">{{ ttl }}</h3>
+          {%- if t contains '<ol>' -%}
+            {%- assign alts = t | split: '<li>' -%}
+            {%- for a in alts offset: 1 -%}
+              {%- assign afl = a | split: '</li>' | first | strip -%}
+              {%- assign atg = afl | split: ']' | first | remove: '[' -%}
+              {%- assign attl = afl | remove_first: atg | remove_first: '[]' | strip -%}
+              <p class="talk-alt"><span class="alt-label">Also available in <span class="lang lang-{{ atg | downcase }}">{{ atg }}</span></span><span class="alt-title" lang="{{ atg | downcase }}">{{ attl }}</span></p>
+            {%- endfor -%}
+          {%- endif -%}
+          <p class="talk-foot">{%- if used > 0 -%}<span class="used" style="--n:{{ used }}"><span class="used-bar" aria-hidden="true"></span>{{ used }} appearance{% if used > 1 %}s{% endif %}</span>{%- else -%}<span class="used used-none">&nbsp;</span>{%- endif -%}</p>
+        </li>
+      {%- endfor -%}
+      </ol>
+    </section>
+
+    {%- comment -%} ---------- ACTIVITIES ---------- {%- endcomment -%}
+    <section class="sec" aria-labelledby="activities-and-appearances">
+      <div class="sec-head">
+        <span class="sec-kicker" aria-hidden="true">02</span>
+        <h2 id="activities-and-appearances">{{ act_parts[0] | strip }}
+      </div>
+
+      {%- comment -%} build the reference link table {%- endcomment -%}
+      <div class="years">
+      {%- for y in act_parts offset: 1 -%}
+        {%- assign year = y | slice: 0, 4 -%}
+        {%- assign body = y | split: '</h3>' | last -%}
+        {%- assign c = body | split: '<li>' | size | minus: 1 -%}
+        {%- assign body = body
+            | replace: '<li>[PL/EN] ', '<li><span class="lang lang-pl" title="Polski">PL</span><span class="lang lang-en" title="English">EN</span> '
+            | replace: '<li>[EN/PL] ', '<li><span class="lang lang-en" title="English">EN</span><span class="lang lang-pl" title="Polski">PL</span> '
+            | replace: '<li>[PL] ', '<li class="ev-pl"><span class="lang lang-pl" title="Polski">PL</span> '
+            | replace: '<li>[EN] ', '<li class="ev-en"><span class="lang lang-en" title="English">EN</span> ' -%}
+        {%- for n in (1..talk_count) -%}
+          {%- assign idx = n | minus: 1 -%}
+          {%- capture needle %}(#{{ n }}){% endcapture -%}
+          {%- capture repl %}<a class="ref" href="#talk-{{ n }}" data-talk="{{ n }}" data-lang="{{ tag_arr[idx] }}" data-title="{{ title_arr[idx] }}" title="Talk #{{ n }}: {{ title_arr[idx] }}">#{{ n }}</a>{% endcapture -%}
+          {%- assign body = body | replace: needle, repl -%}
+        {%- endfor -%}
+        <details class="year glass"{% if forloop.first %} open{% endif %}>
+          <summary>
+            <h3 class="year-h" id="{{ year }}"><span class="year-num">{{ year }}</span></h3>
+            <span class="year-meta">
+              <span class="year-count">{{ c }} {% if c == 1 %}event{% else %}events{% endif %}</span>
+              <span class="year-bar" aria-hidden="true"><span style="width:{{ c | times: 100 | divided_by: max_ev }}%"></span></span>
+            </span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="year-body">{{ body }}</div>
+        </details>
+      {%- endfor -%}
+      </div>
+    </section>
+
+  {%- else -%}
+
+    {%- comment -%} ---------- WSPÓŁPRACA ---------- {%- endcomment -%}
+    {%- assign wp = content | split: '<h2 id="' -%}
+    {%- assign head_html = wp[0]
+        | replace: '<p><a href="/">', '<p class="back"><a href="HOMEURL">'
+        | replace: 'HOMEURL', home_url -%}
+    {%- assign head_parts = head_html | split: '</h1>' -%}
+    {%- assign back_parts = head_parts[1] | split: '</p>' -%}
+    <section class="hero hero-collab" aria-labelledby="collab-title">
+      <div class="hero-orb" aria-hidden="true"><span></span></div>
+      {{ back_parts[0] }}</p>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Dawid Perdek &middot; superdyzio.dev</p>
+      <div class="hero-copy">{{ head_parts[0] | replace: '<h1 id="', '<h1 id="collab-title" data-id="' }}</h1></div>
+      <div class="collab-intro glass">{{ back_parts[1] }}</p></div>
+    </section>
+
+    <div class="offers">
+    {%- for s in wp offset: 1 -%}
+      {%- assign sid = s | split: '">' | first -%}
+      {%- assign sh = s | split: '</h2>' | first | split: '">' | last -%}
+      {%- assign sb = s | split: '</h2>' | last
+          | replace: '<strong>WARSZTAT</strong>', '<a class="kw kw-1" href="mailto:perdekdawid@gmail.com?subject=WARSZTAT"><strong>WARSZTAT</strong></a>'
+          | replace: '<strong>WDROŻENIE</strong>', '<a class="kw kw-2" href="mailto:perdekdawid@gmail.com?subject=WDRO%C5%BBENIE"><strong>WDROŻENIE</strong></a>'
+          | replace: '<strong>MENTORING</strong>', '<a class="kw kw-3" href="mailto:perdekdawid@gmail.com?subject=MENTORING"><strong>MENTORING</strong></a>'
+          | replace: '<strong>PRAWA</strong>', '<a class="kw kw-4" href="https://www.linkedin.com/in/perdekdawid"><strong>PRAWA</strong></a>'
+          | replace: '</a>.</p>', '</a><span class="pd">.</span></p>'
+          | replace: '<p>Napisz do mnie ', '<p class="cta-line">Napisz do mnie ' -%}
+      <section class="offer offer-{{ forloop.index }} glass" id="{{ sid }}" aria-labelledby="h-{{ sid }}">
+        <span class="offer-idx" aria-hidden="true">0{{ forloop.index }}</span>
+        <h2 id="h-{{ sid }}">{{ sh }}</h2>
+        {{ sb }}
+      </section>
+    {%- endfor -%}
+    </div>
+
+  {%- endif -%}
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="foot-card glass">
+      <div class="foot-copy">
+        <p class="foot-title">{% if page_lang == 'pl' %}Porozmawiajmy.{% else %}Let&rsquo;s talk.{% endif %}</p>
+        <p class="foot-sub">{% if page_lang == 'pl' %}Najszybciej: wiadomość na LinkedInie albo e-mail.{% else %}Invite me to your event or company &ndash; LinkedIn or e-mail works best.{% endif %}</p>
+      </div>
+      <div class="foot-links">
+        <a class="btn btn-mail" href="mailto:perdekdawid@gmail.com">perdekdawid@gmail.com</a>
+        <a class="btn btn-in" href="https://www.linkedin.com/in/perdekdawid" rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="foot-meta">&copy; {{ 'now' | date: '%Y' }} Dawid Perdek &middot; <a href="{{ home_url }}">superdyzio.dev</a>{% if is_home %} &middot; <a href="{{ wp_url }}">Współpraca</a>{% endif %}</p>
+  </footer>
+
+  <div class="tip glass-flat" id="tip" role="tooltip" hidden></div>
+</body>
+</html>
