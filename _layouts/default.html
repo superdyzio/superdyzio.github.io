@@ -1,0 +1,304 @@
+<!doctype html>
+{%- capture nl %}
+{% endcapture -%}
+{%- assign li_sep = nl | append: "  <li>" -%}
+
+{%- comment %} ---------- language stamps ---------- {% endcomment -%}
+{%- assign s_pl = '<span class="lang lang--pl">PL</span>' -%}
+{%- assign s_en = '<span class="lang lang--en">EN</span>' -%}
+{%- assign s_sep = '<span class="lang-sep">/</span>' -%}
+{%- assign s_plen = s_pl | append: s_sep | append: s_en -%}
+{%- assign s_enpl = s_en | append: s_sep | append: s_pl -%}
+
+{%- comment %} ---------- years for the drawer label (works on every page) ---------- {% endcomment -%}
+{%- assign is_home = false -%}
+{%- if page.url == '/' -%}{%- assign is_home = true -%}{%- endif -%}
+{%- assign src = '' -%}
+{%- if is_home -%}
+  {%- assign src = content -%}
+{%- else -%}
+  {%- assign readme = site.pages | where: "name", "README.md" | first -%}
+  {%- if readme -%}{%- assign src = readme.content -%}{%- endif -%}
+{%- endif -%}
+{%- assign year_from = '' -%}
+{%- assign year_to = '' -%}
+{%- if src contains '<h3 id="' -%}
+  {%- assign yparts = src | split: '<h3 id="' -%}
+{%- else -%}
+  {%- assign yparts = src | split: '### ' -%}
+{%- endif -%}
+{%- if yparts.size > 1 -%}
+  {%- assign year_to = yparts[1] | slice: 0, 4 -%}
+  {%- assign year_from = yparts.last | slice: 0, 4 -%}
+{%- endif -%}
+<html lang="{{ page.lang | default: 'en' }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3a2413">
+  {% seo %}
+  <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/archive.css' | relative_url }}">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body class="{% if is_home %}page-home{% else %}page-form{% endif %}">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="cabinet" id="top">
+    <div class="cabinet__row">
+      <a class="front front--main" href="{{ '/' | relative_url }}" aria-label="Perdek, Dawid — catalogue home">
+        <span class="plate plate--main">
+          <span class="plate__card">
+            <span class="plate__kicker" aria-hidden="true">Speaker&rsquo;s record · superdyzio.dev</span>
+            <span class="plate__name">Perdek, Dawid</span>
+            {%- if year_from != '' %}
+            <span class="plate__years">{{ year_from }}&ndash;{{ year_to }}</span>
+            {%- endif %}
+          </span>
+        </span>
+        <span class="pull" aria-hidden="true"></span>
+      </a>
+      <nav class="cabinet__nav" aria-label="Catalogue drawers">
+        <a class="front front--nav" href="{{ '/#talks' | relative_url }}">
+          <span class="plate"><span class="plate__card"><span class="plate__code" aria-hidden="true">TLK</span><span class="plate__label">Talks</span></span></span>
+          <span class="pull" aria-hidden="true"></span>
+        </a>
+        <a class="front front--nav" href="{{ '/#activities-and-appearances' | relative_url }}">
+          <span class="plate"><span class="plate__card"><span class="plate__code" aria-hidden="true">ACC</span><span class="plate__label">Activities</span></span></span>
+          <span class="pull" aria-hidden="true"></span>
+        </a>
+        <a class="front front--nav{% unless is_home %} is-open{% endunless %}" href="{{ '/wspolpraca/' | relative_url }}" lang="pl"{% unless is_home %} aria-current="page"{% endunless %}>
+          <span class="plate"><span class="plate__card"><span class="plate__code" aria-hidden="true">ZAM</span><span class="plate__label">Współpraca</span></span></span>
+          <span class="pull" aria-hidden="true"></span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tray" tabindex="-1">
+{%- if is_home -%}
+  {%- comment %} ================= HOME: split README into intro / talks / activities ================= {% endcomment -%}
+  {%- assign a = content | split: '<h2 id="talks">' -%}
+  {%- assign intro = a[0] -%}
+  {%- assign b = a[1] | split: '<h2 id="activities-and-appearances">' -%}
+  {%- assign talks_html = b[0] -%}
+  {%- assign acts_raw = b[1] -%}
+  {%- assign chunks = talks_html | split: li_sep -%}
+  {%- assign talks_head = chunks[0] | split: '<ol>' | first -%}
+  {%- assign talk_count = chunks.size | minus: 1 -%}
+
+  {%- comment %} pass 1: plain talk titles {% endcomment -%}
+  {%- capture titles_joined -%}
+    {%- for chunk in chunks offset: 1 -%}
+      {%- assign line = chunk | split: '</li>' | first | split: '<ol>' | first | strip -%}
+      {%- assign c0 = line | slice: 0 -%}
+      {%- if c0 == '[' -%}
+        {%- assign tag = line | split: ']' | first | append: ']' -%}
+        {%- assign line = line | remove_first: tag | strip -%}
+      {%- endif -%}
+      {{- line | strip_html | strip | escape_once -}}§§
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign titles = titles_joined | split: '§§' -%}
+
+  {%- comment %} activities with (#N) turned into cross-reference links {% endcomment -%}
+  {%- assign acts = acts_raw -%}
+  {%- for t in titles -%}
+    {%- assign n = forloop.index -%}
+    {%- assign nn = n | prepend: '0' | slice: -2, 2 -%}
+    {%- if n > 99 -%}{%- assign nn = n -%}{%- endif -%}
+    {%- assign ref = '(#' | append: n | append: ')' -%}
+    {%- capture link -%}<a class="xref" href="#talk-{{ n }}" data-talk="{{ n }}" data-title="{{ t | strip }}" aria-label="cf. TLK-{{ nn }}: {{ t | strip }}">cf.&nbsp;TLK&#8209;{{ nn }}</a>{%- endcapture -%}
+    {%- assign acts = acts | replace: ref, link -%}
+  {%- endfor -%}
+  {%- assign years_raw = acts_raw | split: '<h3 id="' -%}
+  {%- assign years = acts | split: '<h3 id="' -%}
+
+    {% assign intro_parts = intro | split: '<p><strong>' %}
+    <section class="guide" aria-label="Guide card">
+      <div class="guidecard">
+        <span class="guidecard__tab" aria-hidden="true">Guide card</span>
+        {% if intro_parts.size == 2 %}{{ intro_parts[0] }}{% else %}{{ intro | replace: '[PL]', s_pl | replace: '[EN]', s_en }}{% endif %}
+        <p class="guidecard__meta" aria-hidden="true">
+          <span>Holdings:</span> TLK&nbsp;01&ndash;{{ talk_count | prepend: '0' | slice: -2, 2 }} <span>·</span> ACC&nbsp;{{ year_from }}&ndash;{{ year_to }}
+        </p>
+      </div>
+      {% if intro_parts.size == 2 %}
+      <div class="notice">
+        <span class="notice__head" aria-hidden="true">Zamówienia · Requests</span>
+        <p><strong>{{ intro_parts[1] | replace: '[PL]', s_pl | replace: '[EN]', s_en }}
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="section section--talks" aria-labelledby="talks">
+      <div class="divider">
+        <h2 id="talks">{{ talks_head | replace_first: '</h2>', '</h2><div class="divider__body">' }}
+          <p class="divider__hint" aria-hidden="true">Drawer TLK · {{ talk_count }} cards · pull a card to read its circulation record</p>
+        </div>
+      </div>
+
+      <ol class="cards">
+      {%- for chunk in chunks offset: 1 %}
+        {%- assign n = forloop.index -%}
+        {%- assign nn = n | prepend: '0' | slice: -2, 2 -%}
+        {%- if n > 99 -%}{%- assign nn = n -%}{%- endif -%}
+        {%- assign line = chunk | split: '</li>' | first | split: '<ol>' | first | strip -%}
+        {%- assign stamps = '' -%}
+        {%- assign c0 = line | slice: 0 -%}
+        {%- if c0 == '[' -%}
+          {%- assign tag = line | split: ']' | first | append: ']' -%}
+          {%- assign line = line | remove_first: tag | strip -%}
+          {%- assign stamps = tag | replace: '[PL/EN]', s_plen | replace: '[EN/PL]', s_enpl | replace: '[PL]', s_pl | replace: '[EN]', s_en -%}
+        {%- endif -%}
+        {%- assign ref = '(#' | append: n | append: ')' -%}
+        {%- capture rows -%}
+          {%- for y in years_raw offset: 1 -%}
+            {%- if y contains ref -%}
+              {%- assign year = y | slice: 0, 4 -%}
+              {%- assign yy = year | slice: 2, 2 -%}
+              {%- assign items = y | split: '<ul>' | last | split: '</ul>' | first | split: li_sep -%}
+              {%- for it in items offset: 1 -%}
+                {%- if it contains ref -%}
+                  {%- assign k = forloop.index | prepend: '00' | slice: -3, 3 -%}
+                  {%- assign what = it | split: ref | first | strip_html | remove: '[PL]' | remove: '[EN]' | strip | truncate: 64, '…' -%}
+                  <li><a href="#acc-{{ year }}-{{ forloop.index }}"><span class="due__no">{{ yy }}/{{ k }}</span> <span class="due__what">{{ what }}</span></a></li>§§
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- assign row_list = rows | split: '§§' -%}
+        {%- assign uses = row_list.size %}
+        <li class="card" id="talk-{{ n }}">
+          <div class="card__stock">
+            <p class="card__head"><span class="callno">TLK-{{ nn }}</span><span class="card__stamps">{{ stamps }}</span></p>
+            <p class="card__title">{{ line }}</p>
+            {%- if chunk contains '<ol>' %}
+            {%- assign subs = chunk | split: '<ol>' | last | split: '</ol>' | first | split: '<li>' %}
+            <ol class="seealso">
+              {%- for sub in subs offset: 1 %}
+              <li><span class="seealso__lbl" aria-hidden="true">see also</span> {{ sub | split: '</li>' | first | strip | replace: '[PL/EN]', s_plen | replace: '[EN/PL]', s_enpl | replace: '[PL]', s_pl | replace: '[EN]', s_en }}</li>
+              {%- endfor %}
+            </ol>
+            {%- endif %}
+            <details class="due">
+              <summary><span class="due__lbl">Circulation record</span> <span class="due__count">&times;{{ uses }}</span></summary>
+              <div class="due__slip">
+                <p class="due__head" aria-hidden="true"><span>Acc. No.</span><span>Delivered at</span></p>
+                {%- if uses > 0 %}
+                <ol>{{ row_list | join: '' }}</ol>
+                {%- else %}
+                <p class="due__none">Not yet circulated.</p>
+                {%- endif %}
+              </div>
+            </details>
+          </div>
+        </li>
+      {%- endfor %}
+      </ol>
+    </section>
+
+    <section class="section section--register" aria-labelledby="activities-and-appearances">
+      <div class="divider divider--register">
+        <h2 id="activities-and-appearances">{{ years[0] | replace_first: '</h2>', '</h2><div class="divider__body">' }}
+          <p class="divider__hint" aria-hidden="true">Accession register · newest volume first · <span class="k">cf.</span> = cross-reference to a talk card</p>
+          {%- if years.size > 1 %}
+          <p class="yeartabs">
+            <span class="yeartabs__lbl">Volumes:</span>
+            {%- for y in years offset: 1 %}
+            <a href="#{{ y | slice: 0, 4 }}">{{ y | slice: 0, 4 }}</a>
+            {%- endfor %}
+          </p>
+          {%- endif %}
+        </div>
+      </div>
+
+      {%- for y in years offset: 1 %}
+        {%- assign year = y | slice: 0, 4 -%}
+        {%- assign yy = year | slice: 2, 2 -%}
+        {%- assign pre = y | split: '<ul>' | first -%}
+        {%- assign items = y | split: '<ul>' | last | split: '</ul>' | first | split: li_sep -%}
+        {%- assign count = items.size | minus: 1 %}
+      <section class="volume" aria-labelledby="{{ year }}">
+        <div class="volume__tab">
+          <h3 id="{{ pre | strip }}
+          <span class="volume__count" aria-hidden="true">{{ count }} {% if count == 1 %}entry{% else %}entries{% endif %}</span>
+        </div>
+        <div class="sheet">
+          <p class="sheet__cols" aria-hidden="true"><span>Acc. No.</span><span>Lang.</span><span>Entry</span></p>
+          <ul class="ledger">
+          {%- for it in items offset: 1 %}
+            {%- assign k = forloop.index | prepend: '00' | slice: -3, 3 -%}
+            {%- assign txt = it | split: '</li>' | first | strip -%}
+            {%- assign stamps = '' -%}
+            {%- assign c0 = txt | slice: 0 -%}
+            {%- if c0 == '[' -%}
+              {%- assign tag = txt | split: ']' | first | append: ']' -%}
+              {%- assign txt = txt | remove_first: tag | strip -%}
+              {%- assign stamps = tag | replace: '[PL/EN]', s_plen | replace: '[EN/PL]', s_enpl | replace: '[PL]', s_pl | replace: '[EN]', s_en -%}
+            {%- endif -%}
+            {%- assign br = '<br>' | append: nl | append: '— ' -%}
+            {%- assign dash = nl | append: '— ' %}
+            <li id="acc-{{ year }}-{{ forloop.index }}"><span class="acc" aria-hidden="true">{{ yy }}/{{ k }}</span><span class="ledger__lang">{{ stamps }}</span><span class="ledger__entry">{{ txt | replace: dash, br | replace: '[PL/EN]', s_plen | replace: '[EN/PL]', s_enpl | replace: '[PL]', s_pl | replace: '[EN]', s_en }}</span></li>
+          {%- endfor %}
+          </ul>
+        </div>
+      </section>
+      {%- endfor %}
+    </section>
+
+{%- else -%}
+  {%- comment %} ================= WSPÓŁPRACA: request form ================= {% endcomment -%}
+  {%- assign parts = content | split: '<h2 id="' %}
+    <div class="folder">
+      <p class="folder__tab" aria-hidden="true"><span>ZAM</span> Zamówienia · Współpraca</p>
+      <article class="form">
+        <div class="form__meta" aria-hidden="true">
+          <span class="form__office">Archiwum prelegenta<br>Perdek, Dawid{% if year_from != '' %} · {{ year_from }}–{{ year_to }}{% endif %}</span>
+          <span class="form__kind">Rewers<br><b>Zamówienie</b></span>
+          <span class="form__no">Wzór ZAM-1<br>Nr <i>{{ site.time | date: '%Y' }}/…</i></span>
+        </div>
+        <div class="form__intro">
+          {{ parts[0] }}
+        </div>
+        <div class="form__fields">
+        {%- for part in parts offset: 1 %}
+          {%- assign fid = part | split: '"' | first %}
+          <section class="field field--{{ fid }}" aria-labelledby="{{ fid }}">
+            <span class="field__no" aria-hidden="true">Poz. {{ forloop.index }}</span>
+            <h2 id="{{ part }}
+          </section>
+        {%- endfor %}
+        </div>
+        <p class="form__foot" aria-hidden="true"><span>Podpis zamawiającego: ......................</span><span>Wydał: D. Perdek</span></p>
+      </article>
+    </div>
+{%- endif %}
+  </main>
+
+  <footer class="base">
+    <div class="base__label">
+      <p class="base__head">Enquiries to the archivist</p>
+      <p class="base__name">Dawid Perdek</p>
+      <ul class="base__links">
+        <li><span aria-hidden="true">E-mail&nbsp;.....</span> <a href="mailto:perdekdawid@gmail.com">perdekdawid@gmail.com</a></li>
+        <li><span aria-hidden="true">LinkedIn&nbsp;...</span> <a href="https://www.linkedin.com/in/perdekdawid">linkedin.com/in/perdekdawid</a></li>
+      </ul>
+    </div>
+    <nav class="base__nav" aria-label="Footer">
+      {%- unless is_home %}
+      <a href="{{ '/' | relative_url }}">&larr; Main catalogue</a>
+      {%- else %}
+      <a href="{{ '/wspolpraca/' | relative_url }}" lang="pl">Współpraca &rarr;</a>
+      {%- endunless %}
+      <a href="#top">Top of cabinet &uarr;</a>
+    </nav>
+  </footer>
+
+  <script src="{{ '/assets/js/archive.js' | relative_url }}" defer></script>
+</body>
+</html>

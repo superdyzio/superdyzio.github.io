@@ -1,6 +1,7 @@
 ---
 title: Współpraca
 permalink: /wspolpraca/
+lang: pl
 ---
 
 # Współpraca
