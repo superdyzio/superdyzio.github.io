@@ -1,0 +1,298 @@
+{%- comment -%}
+  PIXEL RPG QUEST LOG layout. Everything (talk anchors, reference links, language
+  badges, achievement types, character-sheet stats) is computed here in Liquid from
+  the rendered Markdown, so the page is complete without JavaScript.
+{%- endcomment -%}
+{%- capture nl %}
+{% endcapture -%}
+{%- assign b_pl = '<abbr class="lang lang-pl" title="Polish">PL</abbr>' -%}
+{%- assign b_en = '<abbr class="lang lang-en" title="English">EN</abbr>' -%}
+{%- assign b_plen = b_pl | append: b_en -%}
+{%- assign b_enpl = b_en | append: b_pl -%}
+{%- assign is_home = false -%}
+{%- assign is_tavern = false -%}
+{%- if page.url == '/' -%}{%- assign is_home = true -%}{%- endif -%}
+{%- if page.url == '/wspolpraca/' -%}{%- assign is_tavern = true -%}{%- endif -%}
+{%- assign home_url = '/' | relative_url -%}
+{%- assign tavern_url = '/wspolpraca/' | relative_url -%}
+
+{%- if is_home -%}
+  {%- assign parts = content | split: '<h2 id="talks">' -%}
+  {%- assign intro = parts[0] -%}
+  {%- assign rest = parts[1] | split: '<h2 id="activities-and-appearances">' -%}
+  {%- assign talks_body = rest[0] | remove_first: 'Talks</h2>' -%}
+  {%- assign acts_html = rest[1] | remove_first: 'Activities and appearances</h2>' -%}
+
+  {%- comment -%} ---------- intro: h1 + paragraphs ---------- {%- endcomment -%}
+  {%- assign h1_html = intro | split: '</h1>' | first | append: '</h1>' -%}
+  {%- assign intro_rest = intro | remove_first: h1_html -%}
+  {%- assign intro_rest = intro_rest | replace: '[PL/EN]', b_plen | replace: '[EN/PL]', b_enpl | replace: '[PL]', b_pl | replace: '[EN]', b_en -%}
+  {%- assign intro_rest = intro_rest | replace: '<p><strong>', '<p class="sidequest"><strong>' -%}
+
+  {%- comment -%} ---------- talks -> quests ---------- {%- endcomment -%}
+  {%- assign talks_lead = talks_body | split: '<ol>' | first -%}
+  {%- assign talks_list = talks_body | remove_first: talks_lead | remove_first: '<ol>' -%}
+  {%- assign li_sep = nl | append: '  <li>' -%}
+  {%- assign talk_items = talks_list | split: li_sep -%}
+  {%- assign n_talks = 0 -%}
+  {%- assign n_bilingual = 0 -%}
+  {%- assign titles = '' -%}
+  {%- for item in talk_items -%}
+    {%- unless item contains '</li>' -%}{%- continue -%}{%- endunless -%}
+    {%- assign n_talks = n_talks | plus: 1 -%}
+    {%- assign t = item | split: '<ol>' | first | split: '</li>' | first | strip_html | remove: '[PL/EN]' | remove: '[EN/PL]' | remove: '[PL]' | remove: '[EN]' | strip | escape_once -%}
+    {%- assign titles = titles | append: t | append: '|||' -%}
+    {%- if item contains '<ol>' or item contains '[PL/EN]' or item contains '[EN/PL]' -%}{%- assign n_bilingual = n_bilingual | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign titles = titles | split: '|||' -%}
+
+  {%- comment -%} ---------- (#N) -> links to quests ---------- {%- endcomment -%}
+  {%- assign uses = '' -%}
+  {%- for i in (1..n_talks) -%}
+    {%- assign needle = '(#' | append: i | append: ')' -%}
+    {%- assign idx = i | minus: 1 -%}
+    {%- assign u = acts_html | split: needle | size | minus: 1 -%}
+    {%- assign uses = uses | append: u | append: ',' -%}
+    {%- capture ref -%}<a class="ref" href="#talk-{{ i }}"><span class="ref-n">#{{ i }}</span><span class="tip"> <span class="tip-k">used quest #{{ i }}</span> {{ titles[idx] }}</span></a>{%- endcapture -%}
+    {%- assign acts_html = acts_html | replace: needle, ref -%}
+  {%- endfor -%}
+  {%- assign uses = uses | split: ',' -%}
+
+  {%- comment -%} ---------- activities -> adventure log ---------- {%- endcomment -%}
+  {%- assign year_chunks = acts_html | split: '<h3 id="' -%}
+  {%- assign xp = 0 -%}{%- assign n_stage = 0 -%}{%- assign n_mentor = 0 -%}{%- assign n_judge = 0 -%}
+  {%- assign n_panel = 0 -%}{%- assign n_committee = 0 -%}{%- assign n_guild = 0 -%}
+  {%- assign years = '' -%}
+  {%- capture log_html -%}
+    {%- for chunk in year_chunks offset: 1 -%}
+      {%- assign year = chunk | slice: 0, 4 -%}
+      {%- assign years = years | append: year | append: ',' -%}
+      {%- assign lis = chunk | split: '<li>' -%}
+      {%- assign n_year = lis | size | minus: 1 -%}
+      <section class="chapter" aria-labelledby="{{ year }}">
+        <div class="chapter-plate">
+          <h3 id="{{ year }}">{{ year }}</h3>
+          <p class="chapter-count"><b>{{ n_year }}</b> unlocked</p>
+        </div>
+        <ul class="log">
+        {%- for li in lis offset: 1 -%}
+          {%- assign text = li | split: '</li>' | first -%}
+          {%- assign plain = text | strip_html | downcase -%}
+          {%- assign xp = xp | plus: 1 -%}
+          {%- assign type = 'star' -%}
+          {%- if text contains 'class="ref"' -%}{%- assign type = 'mic' -%}{%- assign n_stage = n_stage | plus: 1 -%}{%- endif -%}
+          {%- if plain contains 'organizer' or plain contains 'member of' or plain contains 'as a host' -%}{%- assign type = 'banner' -%}{%- assign n_guild = n_guild | plus: 1 -%}{%- endif -%}
+          {%- if plain contains 'podcast' or plain contains 'article' or plain contains 'video course' or plain contains 'reel' or plain contains 'episode' or plain contains 'synergy cafe' -%}{%- assign type = 'media' -%}{%- endif -%}
+          {%- if plain contains 'panel' -%}{%- assign type = 'panel' -%}{%- assign n_panel = n_panel | plus: 1 -%}{%- endif -%}
+          {%- if plain contains 'mentor' or plain contains 'workshops' -%}{%- assign type = 'hat' -%}{%- assign n_mentor = n_mentor | plus: 1 -%}{%- endif -%}
+          {%- if plain contains 'judge' -%}{%- assign type = 'gavel' -%}{%- assign n_judge = n_judge | plus: 1 -%}{%- endif -%}
+          {%- if plain contains 'program committee' -%}{%- assign type = 'scroll' -%}{%- assign n_committee = n_committee | plus: 1 -%}{%- endif -%}
+          {%- if plain contains 'best talk' -%}{%- assign type = 'trophy' -%}{%- endif -%}
+          {%- assign text = text | replace: '[PL/EN]', b_plen | replace: '[EN/PL]', b_enpl | replace: '[PL]', b_pl | replace: '[EN]', b_en -%}
+          <li class="ach t-{{ type }}"><span class="ach-ico" aria-hidden="true"></span><div class="ach-body">{{ text }}</div></li>
+        {%- endfor -%}
+        </ul>
+      </section>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign years = years | split: ',' -%}
+  {%- assign level = years | size -%}
+  {%- assign since = years | last -%}
+  {%- assign xp_next = xp | divided_by: 50 | plus: 1 | times: 50 -%}
+  {%- assign xp_pct = xp | times: 100 | divided_by: xp_next -%}
+  {%- assign bi_pct = n_bilingual | times: 100 | divided_by: n_talks -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14122e">
+  <meta name="color-scheme" content="dark">
+  {% seo %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Jersey+20&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/sprites.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/quest.css' | relative_url }}">
+</head>
+<body class="{% if is_home %}page-home{% elsif is_tavern %}page-tavern{% else %}page-plain{% endif %}">
+  <a class="skip" href="#main">{% if page.lang == 'pl' %}Przejdź do treści{% else %}Skip to content{% endif %}</a>
+  <div class="sky" aria-hidden="true"><i class="stars s1"></i><i class="stars s2"></i><i class="moon"></i></div>
+
+  <header class="hud">
+    <div class="hud-in">
+      <a class="hud-logo" href="{{ home_url }}"><span class="hud-gem" aria-hidden="true"></span><span>superdyzio<span class="dim">.dev</span></span></a>
+      <nav aria-label="{% if page.lang == 'pl' %}Główna nawigacja{% else %}Main{% endif %}">
+        <ul class="menu">
+          <li><a href="{{ home_url }}#talks"><span class="menu-ico i-mic" aria-hidden="true"></span>Talks</a></li>
+          <li><a href="{{ home_url }}#activities-and-appearances"><span class="menu-ico i-star" aria-hidden="true"></span>Activities</a></li>
+          <li><a href="{{ tavern_url }}" lang="pl"{% if is_tavern %} aria-current="page"{% endif %}><span class="menu-ico i-scroll" aria-hidden="true"></span>Współpraca</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+{%- if is_home %}
+
+    <section class="sheet px" aria-label="Character sheet">
+      <p class="tag tag-float" aria-hidden="true">Character sheet · save slot 01</p>
+      <div class="sheet-grid">
+        <div class="portrait">
+          <div class="portrait-frame"><span class="avatar" role="img" aria-label="Pixel-art portrait of Dawid: headset microphone, blue hoodie, violet cape"></span></div>
+          <p class="lv"><span>LV</span> <b>{{ level }}</b></p>
+          <p class="lv-note">{{ level }} years on the road<br>since {{ since }}</p>
+        </div>
+        <div class="sheet-main">
+          <p class="hero-name">Dawid Perdek</p>
+          <p class="hero-class"><span>Speaker</span><i aria-hidden="true">◆</i><span>Mentor</span><i aria-hidden="true">◆</i><span>Organizer</span></p>
+          <div class="realm"><span class="tag" aria-hidden="true">Realm</span>{{ h1_html }}</div>
+
+          <dl class="bars">
+            <div class="bar bar-xp">
+              <dt>XP</dt>
+              <dd><span class="meter" aria-hidden="true"><i style="width:{{ xp_pct }}%"></i></span><span class="bar-val"><b>{{ xp }}</b> / {{ xp_next }} <span class="bar-what">logged adventures</span></span></dd>
+            </div>
+            <div class="bar bar-sp">
+              <dt>Quests</dt>
+              <dd><span class="meter" aria-hidden="true"><i style="width:100%"></i></span><span class="bar-val"><b>{{ n_talks }}</b> <span class="bar-what">talks learned</span></span></dd>
+            </div>
+            <div class="bar bar-mp">
+              <dt>Tongues</dt>
+              <dd><span class="meter" aria-hidden="true"><i style="width:{{ bi_pct }}%"></i></span><span class="bar-val"><b>{{ n_bilingual }}</b> / {{ n_talks }} <span class="bar-what">castable in PL + EN</span></span></dd>
+            </div>
+          </dl>
+
+          <p class="tag" id="inv-label">Inventory · counted from the adventure log</p>
+          <ul class="inv" aria-labelledby="inv-label">
+            <li class="t-mic"><span class="slot" aria-hidden="true"></span><b>×{{ n_stage }}</b><span>stage talks</span></li>
+            <li class="t-hat"><span class="slot" aria-hidden="true"></span><b>×{{ n_mentor }}</b><span>mentoring &amp; workshops</span></li>
+            <li class="t-gavel"><span class="slot" aria-hidden="true"></span><b>×{{ n_judge }}</b><span>judging</span></li>
+            <li class="t-panel"><span class="slot" aria-hidden="true"></span><b>×{{ n_panel }}</b><span>panels</span></li>
+            <li class="t-scroll"><span class="slot" aria-hidden="true"></span><b>×{{ n_committee }}</b><span>committees</span></li>
+            <li class="t-banner"><span class="slot" aria-hidden="true"></span><b>×{{ n_guild }}</b><span>community</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="dialogue px" aria-label="Introduction">
+      <p class="tag tag-float" aria-hidden="true">Dawid says</p>
+      {{ intro_rest }}
+      <span class="caret" aria-hidden="true"></span>
+    </section>
+
+    <section class="board" aria-labelledby="talks">
+      <header class="sec-head">
+        <p class="sec-kicker" aria-hidden="true">Quest board</p>
+        <h2 id="talks">Talks</h2>
+        <p class="sec-meta" aria-hidden="true">{{ n_talks }} quests available · summon one to your event</p>
+      </header>
+      <div class="lead">{{ talks_lead }}</div>
+      <ol class="quests">
+      {%- assign n = 0 -%}
+      {%- for item in talk_items -%}
+        {%- unless item contains '</li>' -%}{%- continue -%}{%- endunless -%}
+        {%- assign idx = n -%}
+        {%- assign n = n | plus: 1 -%}
+        {%- assign main = item | split: '<ol>' | first | split: '</li>' | first | strip -%}
+        {%- assign main = main | replace: '[PL/EN]', b_plen | replace: '[EN/PL]', b_enpl | replace: '[PL]', b_pl | replace: '[EN]', b_en -%}
+        {%- assign sub = '' -%}
+        {%- if item contains '<ol>' -%}
+          {%- assign sub = item | split: '<ol>' | last | split: '</ol>' | first -%}
+          {%- assign sub = sub | replace: '[PL/EN]', b_plen | replace: '[EN/PL]', b_enpl | replace: '[PL]', b_pl | replace: '[EN]', b_en -%}
+        {%- endif -%}
+        {%- assign u = uses[idx] | plus: 0 -%}
+        <li class="quest" id="talk-{{ n }}">
+          <a class="quest-no" href="#talk-{{ n }}" aria-label="Quest {{ n }} (permalink)"><span aria-hidden="true">Quest</span><b aria-hidden="true">{% if n < 10 %}0{% endif %}{{ n }}</b></a>
+          <div class="quest-body">
+            <p class="quest-title">{{ main }}</p>
+            {%- if sub != '' %}
+            <div class="quest-alt"><span class="alt-label">also castable as</span><ol>{{ sub }}</ol></div>
+            {%- endif %}
+          </div>
+          <p class="quest-uses"><b>×{{ u }}</b><span class="tip">{% if u == 0 %}No logged use yet{% elsif u == 1 %}Used once in the adventure log{% else %}Used {{ u }} times in the adventure log{% endif %}</span></p>
+        </li>
+      {%- endfor %}
+      </ol>
+    </section>
+
+    <section class="adventure" id="adventure-log" aria-labelledby="activities-and-appearances">
+      <header class="sec-head">
+        <p class="sec-kicker" aria-hidden="true">Adventure log</p>
+        <h2 id="activities-and-appearances">Activities and appearances</h2>
+        <p class="sec-meta" aria-hidden="true">{{ xp }} achievements unlocked across {{ level }} chapters</p>
+      </header>
+      <nav class="chapters" aria-label="Jump to year">
+        <span class="tag" aria-hidden="true">Chapter select</span>
+        <ul>
+          {%- for y in years %}
+          <li><a href="#{{ y }}">{{ y }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <ul class="legend" aria-label="Icon legend">
+        <li class="t-mic"><span class="ach-ico" aria-hidden="true"></span>talk</li>
+        <li class="t-hat"><span class="ach-ico" aria-hidden="true"></span>mentoring &amp; workshops</li>
+        <li class="t-gavel"><span class="ach-ico" aria-hidden="true"></span>jury</li>
+        <li class="t-panel"><span class="ach-ico" aria-hidden="true"></span>panel</li>
+        <li class="t-scroll"><span class="ach-ico" aria-hidden="true"></span>program committee</li>
+        <li class="t-banner"><span class="ach-ico" aria-hidden="true"></span>community</li>
+        <li class="t-media"><span class="ach-ico" aria-hidden="true"></span>media</li>
+        <li class="t-trophy"><span class="ach-ico" aria-hidden="true"></span>award</li>
+        <li class="t-star"><span class="ach-ico" aria-hidden="true"></span>other</li>
+        <li class="legend-ref"><span class="ref-n" aria-hidden="true">#N</span>used quest N</li>
+      </ul>
+      {{ log_html }}
+    </section>
+
+{%- elsif is_tavern %}
+    {%- assign chunks = content | split: '<h2 id="' -%}
+
+    <section class="tavern-head">
+      <p class="sec-kicker" aria-hidden="true">Karczma · tablica zleceń</p>
+      <div class="innkeeper px">
+        <div class="portrait-frame" aria-hidden="true"><span class="avatar"></span></div>
+        <div class="innkeeper-say">
+          {{ chunks[0] }}
+        </div>
+      </div>
+      <p class="pass-hint"><span class="pass-demo" aria-hidden="true">HASŁO</span> Złote słowa to hasła. Wyślij jedno z nich w wiadomości, a będę wiedzieć, o które zlecenie chodzi.</p>
+    </section>
+
+    <div class="notices">
+      {%- for chunk in chunks offset: 1 %}
+      <section class="notice n{{ forloop.index | modulo: 4 }}">
+        <span class="pin" aria-hidden="true"></span>
+        <h2 id="{{ chunk }}
+      </section>
+      {%- endfor %}
+    </div>
+
+{%- else %}
+    <section class="dialogue px">{{ content }}</section>
+{%- endif %}
+  </main>
+
+  <footer class="save">
+    <div class="save-in px">
+      <p class="tag tag-float" aria-hidden="true">{% if page.lang == 'pl' %}Punkt zapisu · kontakt{% else %}Save point · contact{% endif %}</p>
+      <p class="save-lead">{% if page.lang == 'pl' %}Chcesz dodać zlecenie do dziennika? Napisz:{% else %}Want to add a quest to the log? Send a raven:{% endif %}</p>
+      <ul class="save-links">
+        <li><a href="mailto:perdekdawid@gmail.com"><span class="tag" aria-hidden="true">E-mail</span>perdekdawid@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/perdekdawid"><span class="tag" aria-hidden="true">LinkedIn</span>linkedin.com/in/perdekdawid</a></li>
+        {%- if is_tavern %}
+        <li><a href="{{ home_url }}"><span class="tag" aria-hidden="true">Mapa</span>← strona główna</a></li>
+        {%- else %}
+        <li><a href="{{ tavern_url }}" lang="pl"><span class="tag" aria-hidden="true">Tavern</span>Współpraca →</a></li>
+        {%- endif %}
+      </ul>
+      <p class="save-fine">Dawid Perdek · superdyzio.dev{% unless is_tavern %} · <a href="#main">back to top ↑</a>{% else %} · <a href="#main">na górę ↑</a>{% endunless %}</p>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/quest.js' | relative_url }}" defer></script>
+</body>
+</html>
