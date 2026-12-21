@@ -1,0 +1,30 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
+import { remark } from 'remark';
+import html from 'remark-html';
+
+const filePath = path.join(process.cwd(), 'wspolpraca.md');
+const fileContents = fs.readFileSync(filePath, 'utf8');
+const { content } = matter(fileContents);
+const processedContent = await remark().use(html).process(content);
+---
+
+<main>
+  <article set:html={processedContent.toString()} />
+</main>
+
+<style>
+  main {
+    margin: 3rem auto;
+    max-width: 48rem;
+    padding: 0 1.5rem;
+    font-family: system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  article :global(a) {
+    color: #2563eb;
+  }
+</style>
