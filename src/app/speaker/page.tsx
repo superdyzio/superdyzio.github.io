@@ -66,6 +66,7 @@ export default async function SpeakerPage() {
             <li>[EN] How to AI incorrectly?</li>
             <li>[PL] Zwolnili Product Ownera, bo mają subskrypcję Kiro. Kronika absurdów z konsultingu</li>
             <li>[EN] How to win a hackathon?</li>
+            <li>[EN] Your monorepo is the best prompt you'll ever write</li>
           </ol>
         </div>
       </section>
@@ -82,7 +83,7 @@ export default async function SpeakerPage() {
             <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-gray-100">2026</h3>
             <ul className="space-y-4 list-disc ml-6 text-gray-700 dark:text-gray-200">
               <li>[PL] co-organizer of <a href="https://www.meetup.com/pl-PL/angularwroclaw/" className="text-blue-600 hover:text-blue-800 underline decoration-blue-600/30 underline-offset-4 transition-colors dark:text-blue-400 dark:hover:text-blue-300">Angular Wrocław</a></li>
-              <li>[PL] member of <a href="https://gdg.community.dev/gdg-wroclaw/" className="text-blue-600 hover:text-blue-800 underline decoration-blue-600/30 underline-offset-4 transition-colors dark:text-blue-400 dark:hover:text-blue-300">GDG Wrocław</a></li>
+              <li>[PL] member of <a href="https://gdg.community.dev/gdg-wroclaw/" className="text-blue-600 hover:text-blue-800 underline decoration-blue-600/30 underline-offset-4 transition-colors dark:text-blue-400 dark:hover:text-blue-300">GDG Wrocław</a> since June 2026</li>
               <li>[PL] Mentor (online) @ <a href="https://criticalhackathon.com/" className="text-blue-600 hover:text-blue-800 underline decoration-blue-600/30 underline-offset-4 transition-colors dark:text-blue-400 dark:hover:text-blue-300 dark:text-blue-400 dark:hover:text-blue-300">European Critical Infrastructure Hackathon</a></li>
               <li>[PL] Lunch & Learn @ Altium (#16)</li>
               <li>[EN] <a href="https://www.youtube.com/watch?v=olpkD-lUePg" className="text-blue-600 hover:text-blue-800 underline decoration-blue-600/30 underline-offset-4 transition-colors dark:text-blue-400 dark:hover:text-blue-300">Nx Wrocław #2</a> (#17)</li>
@@ -101,6 +102,7 @@ export default async function SpeakerPage() {
               <li>[PL] <a href="https://4developers.org.pl/" className="text-blue-600 hover:text-blue-800 underline decoration-blue-600/30 underline-offset-4 transition-colors dark:text-blue-400 dark:hover:text-blue-300">4 Developers Katowice</a> program committee ("AI in Practice" track) + moderator of the discussion panel "Zakaz mówienia „to zależy” - pokłóćmy się o AI"</li>
               <li>[PL] <a href="https://crossweb.pl/wydarzenia/meet-js-lodz-10-2026/" className="text-blue-600 hover:text-blue-800 underline decoration-blue-600/30 underline-offset-4 transition-colors dark:text-blue-400 dark:hover:text-blue-300">Meet.js Łódź</a> (#14)</li>
               <li>[EN] <a href="https://gdg.community.dev/events/details/google-gdg-wroclaw-presents-google-devfest-2026-wroclaw/" className="text-blue-600 hover:text-blue-800 underline decoration-blue-600/30 underline-offset-4 transition-colors dark:text-blue-400 dark:hover:text-blue-300">Google DevFest 2026 Wrocław</a> (#18) + co-organizer + moderator of the discussion panel "No “It Depends” Allowed – Let’s Argue About AI"</li>
+              <li>[EN] <a href="https://www.linkedin.com/posts/nx-wroclaw-meetup_nx-aiagents-monorepos-activity-7538637946409877504--p_3" className="text-blue-600 hover:text-blue-800 underline decoration-blue-600/30 underline-offset-4 transition-colors dark:text-blue-400 dark:hover:text-blue-300">Nx Wrocław #4</a> (#21)</li>
             </ul>
           </div>
 
