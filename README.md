@@ -41,7 +41,7 @@ _I'd be very happy to visit your event or company with one of these, just let me
 <!-- - [PL] co-organizer of [AI Engineering Wrocław](https://aiengineeringwroclaw.pl/) (first meetup in 2027) -->
 
 - [PL] co-organizer of [Angular Wrocław](https://www.meetup.com/pl-PL/angularwroclaw/)
-- [PL] member of [GDG Wrocław](https://gdg.community.dev/gdg-wroclaw/)
+- [PL] member of [GDG Wrocław](https://gdg.community.dev/gdg-wroclaw/), co-lead of web & AI section
 - [PL] Mentor (online) @ [European Critical Infrastructure Hackathon](https://criticalhackathon.com/)
 - [PL] Lunch & Learn @ Altium (#16)
 - [EN] [Nx Wrocław #2](https://www.youtube.com/watch?v=olpkD-lUePg) (#17)
@@ -54,6 +54,7 @@ _I'd be very happy to visit your event or company with one of these, just let me
 - [PL] [Devoxx Poland 2026](https://m.devoxx.com/events/devoxxpl26/talks/9623/angular-forms-showdown) (#13)
 - [PL] [Build with AI Wrocław](https://gdg.community.dev/events/details/google-gdg-wroclaw-presents-build-with-ai-wroclaw-architecting-the-future-of-products/) Program Committee, leader and speaker on the first day of the event "Product Design, Scope & MVP", mentor, hackathon coordinator, leader and judge
 - [EN] Tech Talks @ Altium (#18) (also leading the whole initiative internally)
+- [PL] [Open Mercato Hackathon (HackOn 2)](https://hackon.openmercato.com/) — minor part of the winning squad in the AI Company track
 - [PL] [PHPers Wrocław #24](https://crossweb.pl/wydarzenia/phpers-wroclaw-24/) (#18)
 - [PL] [Beyond Code](https://www.beyondcode.pl/) (#19) + co-moderator of the discussion panel "AI, człowiek i etyka w zespole IT"
 - [PL] Mentor, lead judge & speaker @ [HackYeah hackathon](https://hackyeah.pl/pl/) (#20)
@@ -61,7 +62,6 @@ _I'd be very happy to visit your event or company with one of these, just let me
 - [PL] [Meet.js Łódź](https://crossweb.pl/wydarzenia/meet-js-lodz-10-2026/) (#14)
 - [EN] [Google DevFest 2026 Wrocław](https://gdg.community.dev/events/details/google-gdg-wroclaw-presents-google-devfest-2026-wroclaw/) (#18) + co-organizer + moderator of the discussion panel "No “It Depends” Allowed – Let’s Argue About AI"
 - [EN] [Nx Wrocław #4](https://www.linkedin.com/posts/nx-wroclaw-meetup_nx-aiagents-monorepos-activity-7538637946409877504--p_3) (#21)
-- [PL] [Open Mercato Hackathon (HackOn 2)](https://hackon.openmercato.com/) — minor part of the winning squad in the AI Company track
 
 ### 2025
 - [PL] Mentor @ [BKI Hack hackathon](https://bkihack.pl/history/8-bydgoski-hackathon)
