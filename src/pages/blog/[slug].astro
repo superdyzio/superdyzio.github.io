@@ -1,0 +1,24 @@
+---
+import PostLayout from '../../layouts/PostLayout.astro';
+import { getPostsForLocale } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPostsForLocale('en');
+  return posts.map((post) => ({
+    params: { slug: post.data.postSlug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<PostLayout
+  locale="en"
+  title={post.data.title}
+  description={post.data.description}
+  publishedAt={post.data.publishedAt}
+>
+  <Content />
+</PostLayout>

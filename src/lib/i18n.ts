@@ -2,10 +2,6 @@ export const locales = ['en', 'pl'] as const;
 
 export type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = 'en';
-
-export const LOCALE_COOKIE_NAME = 'locale';
-
 const translations = {
   en: {
     nav: {
@@ -26,7 +22,7 @@ const translations = {
       noPostsYet: 'No posts yet. Stay tuned!',
       noPublishedPostsYet: 'No posts published yet. Stay tuned!',
       adminView: 'Admin view active (seeing drafts)',
-      builtWith: 'Built with Next.js and Tailwind.',
+      builtWith: 'Built with Astro and Tailwind.',
       language: 'Language',
       english: 'EN',
       polish: 'PL',
@@ -223,7 +219,7 @@ const translations = {
       noPostsYet: 'Brak wpisów. Wróć wkrótce!',
       noPublishedPostsYet: 'Brak opublikowanych wpisów. Wróć wkrótce!',
       adminView: 'Widok administratora (widzisz szkice)',
-      builtWith: 'Zbudowano z użyciem Next.js i Tailwind.',
+      builtWith: 'Zbudowano z użyciem Astro i Tailwind.',
       language: 'Język',
       english: 'EN',
       polish: 'PL',
@@ -417,4 +413,8 @@ export function formatDate(date: string, locale: Locale): string {
     month: 'long',
     day: 'numeric',
   });
+}
+
+export function getLocaleFromUrl(url: URL): Locale {
+  return url.pathname === '/pl' || url.pathname.startsWith('/pl/') ? 'pl' : 'en';
 }

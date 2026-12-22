@@ -1,0 +1,33 @@
+---
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label="Toggle theme"
+  class="shrink-0 whitespace-nowrap rounded-full border border-gray-200 px-3 py-1.5 text-sm text-gray-700 transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-gray-700 dark:text-gray-200 dark:hover:border-blue-500 dark:hover:text-blue-400"
+>
+  Theme
+</button>
+
+<script>
+  const btn = document.getElementById('theme-toggle') as HTMLButtonElement;
+
+  function currentTheme(): 'dark' | 'light' {
+    return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  }
+
+  function updateLabel(theme: 'dark' | 'light') {
+    btn.textContent = theme === 'dark' ? '🌙 Dark' : '☀️ Light';
+    btn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+  }
+
+  updateLabel(currentTheme());
+
+  btn.addEventListener('click', () => {
+    const next: 'dark' | 'light' = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.classList.toggle('dark', next === 'dark');
+    localStorage.setItem('theme', next);
+    updateLabel(next);
+  });
+</script>

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTranslations, formatDate } from '../lib/i18n';
+import { getPostsForLocale } from '../lib/posts';
+
+const locale = 'en';
+const t = getTranslations(locale);
+const latestPosts = (await getPostsForLocale(locale)).slice(0, 3);
+---
+
+<BaseLayout locale={locale} title="Home" description="My experience as a speaker and developer">
+  <div class="page-stack">
+    <section class="section-stack">
+      <h1 class="page-title">
+        {t.home.titlePrefix} <span class="text-blue-600">Dawid Perdek</span>
+      </h1>
+      <p class="page-lead max-w-2xl">
+        {t.home.lead}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <a
+          href="/blog"
+          class="px-6 py-3 text-center bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+        >
+          {t.home.blogCta}
+        </a>
+        <a
+          href="/speaker"
+          class="px-6 py-3 text-center border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-900"
+        >
+          {t.home.speakerCta}
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="section-divider section-stack">
+      <div class="section-subtitle">
+        <h2 class="section-title">{t.home.aboutTitle}</h2>
+        <div class="section-accent"></div>
+      </div>
+      <div class="prose prose-blue dark:prose-invert max-w-none text-gray-600 leading-relaxed dark:text-gray-300">
+        <p>
+          I am a software developer with a passion for building high-quality applications and sharing knowledge.
+          With years of experience in the industry, I have worked on various projects ranging from small startups to large-scale enterprise systems.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+        <p>
+          My expertise includes frontend development (Angular, React), backend systems, and decentralized applications (Web3).
+          I am also an active speaker at tech conferences and a mentor for aspiring developers.
+          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+        <p>
+          When I'm not coding, you can find me exploring new technologies, speaking at meetups, or contributing to the developer community.
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-divider section-stack">
+      <div class="section-subtitle">
+        <h2 class="section-title">{t.home.latestTitle}</h2>
+        <div class="section-accent"></div>
+      </div>
+      <div class="grid gap-6">
+        {latestPosts.length > 0 ? (
+          latestPosts.map((post) => (
+            <article class="group relative">
+              <a href={`/blog/${post.data.postSlug}`} class="post-card-link">
+                <time class="text-sm font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400" datetime={post.data.publishedAt.toISOString()}>
+                  {formatDate(post.data.publishedAt.toISOString(), locale)}
+                </time>
+                <h3 class="text-xl sm:text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors dark:text-gray-100 dark:group-hover:text-blue-400">
+                  {post.data.title}
+                </h3>
+                <p class="text-gray-600 leading-relaxed max-w-2xl dark:text-gray-300">
+                  {post.data.description}
+                </p>
+                <div class="text-blue-700 dark:text-blue-400 font-medium inline-flex items-center group-hover:translate-x-1 transition-transform">
+                  {t.common.readMore}{' '}
+                  <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
+              </a>
+            </article>
+          ))
+        ) : (
+          <p class="text-gray-500 italic bg-gray-50 p-6 rounded-xl border border-dashed dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400">{t.common.noPostsYet}</p>
+        )}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

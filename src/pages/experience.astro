@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTranslations } from '../lib/i18n';
+
+const locale = 'en';
+const t = getTranslations(locale);
+const experiences = t.experience.items;
+---
+
+<BaseLayout locale={locale} title="Experience" description={t.simplePages.experienceLead}>
+  <div class="page-stack">
+    <header class="page-header">
+      <h1 class="page-title">{t.simplePages.experienceTitle}</h1>
+      <p class="page-lead">
+        {t.simplePages.experienceLead}
+      </p>
+    </header>
+
+    <div class="space-y-8 sm:space-y-10">
+      {experiences.map((exp) => (
+        <div class="relative pl-8 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-px before:bg-gray-200 dark:before:bg-gray-800 last:before:bottom-8">
+          <div class="absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-blue-600 ring-4 ring-white dark:ring-gray-950"></div>
+          <div class="space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+              <div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{exp.role}</h2>
+                <p class="text-lg font-medium text-blue-600">{exp.company}</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-gray-100 text-gray-800 self-start md:self-center dark:bg-gray-800 dark:text-gray-200">
+                {exp.period}
+              </span>
+            </div>
+            <p class="text-gray-600 leading-relaxed max-w-3xl dark:text-gray-300">
+              {exp.description}
+            </p>
+            <div class="flex flex-wrap gap-2">
+              {exp.skills.map((skill) => (
+                <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-md border border-blue-100 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="section-divider text-center space-y-6 sm:space-y-8">
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">{t.experience.ctaTitle}</h2>
+        <p class="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto dark:text-gray-300">
+          {t.experience.ctaLead}
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+        <a
+          href="/contact"
+          class="px-6 sm:px-8 py-3 sm:py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all shadow-md hover:shadow-lg"
+        >
+          {t.common.getInTouch}
+        </a>
+        <a
+          href="/offer"
+          class="px-6 sm:px-8 py-3 sm:py-4 border border-gray-300 text-gray-700 font-bold rounded-xl hover:bg-gray-50 transition-all shadow-sm dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-900"
+        >
+          {t.common.seeMyServices}
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

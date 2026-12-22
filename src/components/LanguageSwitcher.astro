@@ -1,0 +1,50 @@
+---
+import { getTranslations } from '../lib/i18n';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const pathname = Astro.url.pathname;
+
+// Compute the equivalent path in the other locale
+const enHref = pathname.startsWith('/pl')
+  ? pathname.replace(/^\/pl(\/|$)/, '/') || '/'
+  : pathname || '/';
+
+const plHref = pathname.startsWith('/pl')
+  ? pathname
+  : '/pl' + (pathname === '/' ? '/' : pathname);
+---
+
+<div
+  class="inline-flex items-center gap-1 rounded-lg border border-gray-200 p-1 text-xs dark:border-gray-700"
+  aria-label={t.common.language}
+>
+  <a
+    href={enHref}
+    aria-current={locale === 'en' ? 'page' : undefined}
+    class={`rounded px-2 py-1 transition-colors ${
+      locale === 'en'
+        ? 'bg-blue-600 text-white'
+        : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
+    }`}
+  >
+    {t.common.english}
+  </a>
+  <a
+    href={plHref}
+    aria-current={locale === 'pl' ? 'page' : undefined}
+    class={`rounded px-2 py-1 transition-colors ${
+      locale === 'pl'
+        ? 'bg-blue-600 text-white'
+        : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
+    }`}
+  >
+    {t.common.polish}
+  </a>
+</div>

@@ -1,31 +1,31 @@
-# superdyzio.blog
+# superdyzio.dev
 
-This is my personal blog platform built with Next.js (App Router), Tailwind CSS, and Markdown.
+Personal website and blog built with Astro, Tailwind CSS, and Markdown content collections.
 
-## How to add a new post
+## Adding a blog post
 
-1.  **Create a Markdown file**: Place your `.md` file in `src/content/posts/`.
-2.  **Register the post**: Add an entry to `src/content/posts.json`.
+Create a Markdown file in `src/content/blog/en/` or `src/content/blog/pl/` with this frontmatter:
 
-Example `posts.json` entry:
-```json
-{
-  "slug": "my-new-post",
-  "fileName": "my-new-post.md",
-  "title": "My New Post Title",
-  "description": "Short summary for the index page",
-  "publishedAt": "2026-01-28",
-  "status": "published"
-}
+```yaml
+---
+postSlug: my-new-post
+lang: en
+title: My New Post Title
+description: Short summary for the index page
+publishedAt: 2026-01-28
+draft: false
+---
 ```
+
+Add the translated post in the other locale directory with the same `postSlug`. Drafts are included in development and excluded from production builds.
 
 ## Deployment
 
-The blog is automatically deployed to GitHub Pages via GitHub Actions whenever you push to the `main` branch.
+The site is automatically deployed to GitHub Pages via GitHub Actions whenever you push to the `main` branch.
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 (Static Export)
+- **Framework**: Astro 5 (static site generation)
 - **Styling**: Tailwind CSS
-- **Content**: Markdown + JSON Registry
+- **Content**: Markdown + Astro Content Collections
 - **Deployment**: GitHub Actions

@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../lib/i18n';
+import { formatDate, getTranslations } from '../lib/i18n';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  locale: Locale;
+}
+
+const { posts, locale } = Astro.props;
+const t = getTranslations(locale);
+const blogPath = locale === 'pl' ? '/pl/blog' : '/blog';
+---
+
+<div class="grid gap-6">
+  {posts.length > 0 ? (
+    posts.map((post) => (
+      <article class="group relative">
+        <a href={`${blogPath}/${post.data.postSlug}`} class="post-card-link">
+          <time class="text-sm font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400" datetime={post.data.publishedAt.toISOString()}>
+            {formatDate(post.data.publishedAt.toISOString(), locale)}
+          </time>
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors dark:text-gray-100 dark:group-hover:text-blue-400">
+            {post.data.title}
+          </h2>
+          <p class="text-gray-600 leading-relaxed max-w-2xl dark:text-gray-300">
+            {post.data.description}
+          </p>
+          <span class="text-blue-700 dark:text-blue-400 font-medium inline-flex items-center group-hover:translate-x-1 transition-transform">
+            {t.common.readMore}
+            <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </span>
+        </a>
+      </article>
+    ))
+  ) : (
+    <p class="text-gray-500 italic bg-gray-50 p-6 rounded-xl border border-dashed dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400">
+      {t.common.noPostsYet}
+    </p>
+  )}
+</div>

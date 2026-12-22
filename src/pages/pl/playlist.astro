@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTranslations } from '../../lib/i18n';
+
+const locale = 'pl';
+const t = getTranslations(locale);
+
+const playlistTracks = [
+  {
+    tracks: [
+      {
+        artist: 'Hans Zimmer',
+        song: 'Time',
+        url: 'https://open.spotify.com/track/6ZFbXIJkuI1dVNWvzJzown',
+      },
+      {
+        artist: 'Nils Frahm',
+        song: 'Says',
+        url: 'https://open.spotify.com/track/0U4Fj5QbBw4j0lP5P36f3w',
+      },
+      {
+        artist: 'Ólafur Arnalds',
+        song: 'Near Light',
+        url: 'https://open.spotify.com/track/7vYp3cp2TAs0F9FfA83kSM',
+      },
+    ],
+  },
+  {
+    tracks: [
+      {
+        artist: 'Daft Punk',
+        song: 'Harder, Better, Faster, Stronger',
+        url: 'https://open.spotify.com/track/07CwWCJetytT1cSnQOgRMU',
+      },
+      {
+        artist: 'The Chemical Brothers',
+        song: 'Go',
+        url: 'https://open.spotify.com/track/1YhM0fG4fAqz9wY5Y4R7R9',
+      },
+      {
+        artist: 'Kavinsky',
+        song: 'Nightcall',
+        url: 'https://open.spotify.com/track/0U0ldCRmgCqhVvD6ksG63j',
+      },
+    ],
+  },
+  {
+    tracks: [
+      {
+        artist: 'Bonobo',
+        song: 'Cirrus',
+        url: 'https://open.spotify.com/track/2lJ4d8MCT6ZlDRHKJ1br14',
+      },
+      {
+        artist: 'Tycho',
+        song: 'Awake',
+        url: 'https://open.spotify.com/track/6Zf9Qv5N9vQv8M8rjF0fTq',
+      },
+      {
+        artist: 'ODESZA',
+        song: 'A Moment Apart',
+        url: 'https://open.spotify.com/track/6I2tqFhk8tq69iursYxuxd',
+      },
+    ],
+  },
+];
+
+const playlistItems = t.playlist.sets.map((set, index) => ({
+  ...set,
+  tracks: playlistTracks[index]!.tracks,
+}));
+---
+
+<BaseLayout locale={locale} title="Playlista" description={t.simplePages.playlistLead}>
+  <div class="page-stack">
+    <header class="page-header">
+      <h1 class="page-title">{t.simplePages.playlistTitle}</h1>
+      <p class="page-lead max-w-3xl">
+        {t.simplePages.playlistLead}
+      </p>
+    </header>
+
+    <section class="section-stack">
+      <div class="section-subtitle">
+        <h2 class="section-title">{t.playlist.sectionTitle}</h2>
+        <div class="section-accent"></div>
+      </div>
+
+      <div class="grid gap-6 sm:gap-8">
+        {playlistItems.map((set) => (
+          <article class="bg-white border border-gray-100 rounded-2xl p-5 sm:p-7 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">{set.title}</h3>
+            <p class="text-gray-600 mt-2 mb-5 dark:text-gray-300">{set.context}</p>
+            <ol class="space-y-3">
+              {set.tracks.map((track) => (
+                <li>
+                  <a
+                    href={track.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-center justify-between gap-3 rounded-lg border border-gray-100 px-4 py-3 hover:border-blue-200 hover:bg-blue-50/40 transition-colors dark:border-gray-700 dark:hover:border-blue-700 dark:hover:bg-blue-950/30"
+                  >
+                    <span class="text-gray-800 dark:text-gray-200">
+                      <span class="font-semibold">{track.song}</span>{' '}
+                      <span class="text-gray-600 dark:text-gray-400">— {track.artist}</span>
+                    </span>
+                    <span class="text-sm font-medium text-blue-700 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform">
+                      {t.common.listen}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
