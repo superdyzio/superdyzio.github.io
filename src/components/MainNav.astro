@@ -13,12 +13,12 @@ const prefix = locale === 'pl' ? '/pl' : '';
 
 const navItems = [
   { href: `${prefix}/#about`, label: t.nav.about, match: prefix + '/' },
-  { href: `${prefix}/blog`, label: t.nav.blog, match: prefix + '/blog' },
-  { href: `${prefix}/playlist`, label: t.nav.playlist, match: prefix + '/playlist' },
-  { href: `${prefix}/speaker`, label: t.nav.speaker, match: prefix + '/speaker' },
-  { href: `${prefix}/experience`, label: t.nav.experience, match: prefix + '/experience' },
-  { href: `${prefix}/offer`, label: t.nav.offer, match: prefix + '/offer' },
-  { href: `${prefix}/contact`, label: t.nav.contact, match: prefix + '/contact' },
+  { href: `${prefix}/blog/`, label: t.nav.blog, match: prefix + '/blog' },
+  { href: `${prefix}/playlist/`, label: t.nav.playlist, match: prefix + '/playlist' },
+  { href: `${prefix}/speaker/`, label: t.nav.speaker, match: prefix + '/speaker' },
+  { href: `${prefix}/experience/`, label: t.nav.experience, match: prefix + '/experience' },
+  { href: `${prefix}/offer/`, label: t.nav.offer, match: prefix + '/offer' },
+  { href: `${prefix}/contact/`, label: t.nav.contact, match: prefix + '/contact' },
 ];
 
 const pathname = Astro.url.pathname;

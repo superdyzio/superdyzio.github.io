@@ -418,3 +418,17 @@ export function formatDate(date: string, locale: Locale): string {
 export function getLocaleFromUrl(url: URL): Locale {
   return url.pathname === '/pl' || url.pathname.startsWith('/pl/') ? 'pl' : 'en';
 }
+
+export type Alternates = Record<Locale, string>;
+
+/** Trailing-slash form, the URL GitHub Pages serves without a redirect. */
+export function withTrailingSlash(pathname: string): string {
+  return pathname.endsWith('/') ? pathname : `${pathname}/`;
+}
+
+/** Paths of the same page in both locales, derived from the /pl prefix (EN lives at the root). */
+export function getAlternates(pathname: string): Alternates {
+  const path = withTrailingSlash(pathname);
+  const en = path.startsWith('/pl/') ? path.slice('/pl'.length) : path;
+  return { en, pl: en === '/' ? '/pl/' : `/pl${en}` };
+}

@@ -10,14 +10,14 @@ interface Props {
 
 const { posts, locale } = Astro.props;
 const t = getTranslations(locale);
-const blogPath = locale === 'pl' ? '/pl/blog' : '/blog';
+const blogPath = locale === 'pl' ? '/pl/blog/' : '/blog/';
 ---
 
 <div class="grid gap-6">
   {posts.length > 0 ? (
     posts.map((post) => (
       <article class="group relative">
-        <a href={`${blogPath}/${post.data.postSlug}`} class="post-card-link">
+        <a href={`${blogPath}${post.data.postSlug}/`} class="post-card-link">
           <time class="text-sm font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400" datetime={post.data.publishedAt.toISOString()}>
             {formatDate(post.data.publishedAt.toISOString(), locale)}
           </time>

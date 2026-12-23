@@ -19,13 +19,13 @@ const latestPosts = (await getPostsForLocale(locale)).slice(0, 3);
       </p>
       <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
         <a
-          href="/blog"
+          href="/blog/"
           class="px-6 py-3 text-center bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
         >
           {t.home.blogCta}
         </a>
         <a
-          href="/speaker"
+          href="/speaker/"
           class="px-6 py-3 text-center border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-900"
         >
           {t.home.speakerCta}
@@ -65,7 +65,7 @@ const latestPosts = (await getPostsForLocale(locale)).slice(0, 3);
         {latestPosts.length > 0 ? (
           latestPosts.map((post) => (
             <article class="group relative">
-              <a href={`/blog/${post.data.postSlug}`} class="post-card-link">
+              <a href={`/blog/${post.data.postSlug}/`} class="post-card-link">
                 <time class="text-sm font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400" datetime={post.data.publishedAt.toISOString()}>
                   {formatDate(post.data.publishedAt.toISOString(), locale)}
                 </time>

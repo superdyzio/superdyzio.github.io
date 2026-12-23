@@ -1,13 +1,14 @@
 ---
 import MainNav from './MainNav.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import type { Locale } from '../lib/i18n';
+import type { Alternates, Locale } from '../lib/i18n';
 
 interface Props {
   locale: Locale;
+  switcherHrefs: Alternates;
 }
 
-const { locale } = Astro.props;
+const { locale, switcherHrefs } = Astro.props;
 ---
 
 <details class="relative sm:hidden">
@@ -18,7 +19,7 @@ const { locale } = Astro.props;
     <div class="flex flex-col items-start gap-2 text-sm">
       <MainNav locale={locale} />
       <div class="mt-1 pt-1 border-t border-gray-100 dark:border-gray-800 w-full">
-        <LanguageSwitcher locale={locale} />
+        <LanguageSwitcher locale={locale} hrefs={switcherHrefs} />
       </div>
     </div>
   </nav>

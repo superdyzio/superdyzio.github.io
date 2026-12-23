@@ -1,24 +1,15 @@
 ---
-import { getTranslations } from '../lib/i18n';
-import type { Locale } from '../lib/i18n';
+import { getTranslations, type Alternates, type Locale } from '../lib/i18n';
 
 interface Props {
   locale: Locale;
+  /** Where each language link points; computed once in BaseLayout. */
+  hrefs: Alternates;
 }
 
-const { locale } = Astro.props;
+const { locale, hrefs } = Astro.props;
 const t = getTranslations(locale);
-
-const pathname = Astro.url.pathname;
-
-// Compute the equivalent path in the other locale
-const enHref = pathname.startsWith('/pl')
-  ? pathname.replace(/^\/pl(\/|$)/, '/') || '/'
-  : pathname || '/';
-
-const plHref = pathname.startsWith('/pl')
-  ? pathname
-  : '/pl' + (pathname === '/' ? '/' : pathname);
+const { en: enHref, pl: plHref } = hrefs;
 ---
 
 <div

@@ -4,13 +4,14 @@ import { getPostsForLocale } from '../../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPostsForLocale('pl');
+  const translated = new Set((await getPostsForLocale('en')).map((post) => post.data.postSlug));
   return posts.map((post) => ({
     params: { slug: post.data.postSlug },
-    props: { post },
+    props: { post, hasTranslation: translated.has(post.data.postSlug) },
   }));
 }
 
-const { post } = Astro.props;
+const { post, hasTranslation } = Astro.props;
 const { Content } = await post.render();
 ---
 
@@ -19,6 +20,7 @@ const { Content } = await post.render();
   title={post.data.title}
   description={post.data.description}
   publishedAt={post.data.publishedAt}
+  alternates={hasTranslation ? undefined : null}
 >
   <Content />
 </PostLayout>

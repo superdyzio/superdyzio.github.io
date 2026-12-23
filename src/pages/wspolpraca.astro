@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Content, frontmatter } from '../content/wspolpraca.md';
 ---
 
-<BaseLayout locale="pl" title={frontmatter.title} description={frontmatter.description}>
+<BaseLayout locale="pl" title={frontmatter.title} description={frontmatter.description} alternates={null}>
   <article class="prose prose-slate dark:prose-invert max-w-none">
     <Content />
   </article>
