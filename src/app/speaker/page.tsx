@@ -63,7 +63,7 @@ export default async function SpeakerPage() {
             <li>[PL] Jak projektowana jest elektronika, której używasz na co dzień?</li>
             <li>[EN/PL] Has AI already taken over your company?</li>
             <li>[EN] NX vs. Turborepo: A monorepo case study</li>
-            <li>[EN] How to AI incorrectly?</li>
+            <li>[EN/PL] How to AI incorrectly?</li>
             <li>[PL] Zwolnili Product Ownera, bo mają subskrypcję Kiro. Kronika absurdów z konsultingu</li>
             <li>[EN] How to win a hackathon?</li>
             <li>[EN] Your monorepo is the best prompt you'll ever write</li>
