@@ -18,6 +18,7 @@
     ]
   },
   "include": [
+    ".astro/types.d.ts",
     "**/*.ts",
     "**/*.astro"
   ],
