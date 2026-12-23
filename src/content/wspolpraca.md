@@ -5,7 +5,7 @@ description: Warsztaty AI, wdrożenia i mentoring dla zespołów developerskich 
 
 # Współpraca
 
-[← wróć na stronę główną](/)
+[← wróć na stronę główną](/pl/)
 
 W grudniu publikuję na [LinkedInie](https://www.linkedin.com/in/perdekdawid) serię „Nihil sub AI novum”: codziennie nowy post, a w całej serii 20 zdań, które słychać dziś w firmach i zespołach, i 20 starych praw z inżynierii albo zarządzania, które za nimi stoją. Jeśli chcesz przełożyć to na swój zespół albo firmę, oto jak możemy współpracować.
 
